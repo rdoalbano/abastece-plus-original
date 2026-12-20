@@ -1,0 +1,25 @@
+.fuel-history { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+.fuel-history > h2,.fuel-history-summary,.fuel-history-list { grid-column: 1 / -1; }
+.fuel-history h2 { font-size: 20px; letter-spacing: -.4px; }
+.fuel-history h3 { font-size: 17px; }
+.fuel-history-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.fuel-history-summary-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.fuel-history-summary-card span { font-size: 12px; color: var(--text-muted); }
+.fuel-history-summary-card strong { color: var(--accent); font-size: clamp(20px,3vw,28px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fuel-history-form,.fuel-history-list { display: flex; flex-direction: column; gap: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; min-width: 0; }
+.fuel-history-form small,.fuel-history-vehicle,.fuel-history-list > p { color: var(--text-muted); font-size: 13px; }
+.fuel-history-form label { margin-top: 3px; }
+.fuel-history-form .fuel-history-summary-card { background: var(--input-background); }
+.register-fuel-button { background: var(--accent); color: #171d10; border: 1px solid var(--accent); border-radius: 9px; min-height: 46px; padding: 10px; font-weight: 800; }
+.register-fuel-button:hover:not(:disabled) { background: var(--accent-hover); }
+.fuel-history-item { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px; min-width: 0; background: var(--input-background); border: 1px solid var(--border); border-radius: 10px; }
+.fuel-history-item-info,.fuel-history-item-value { min-width: 0; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.fuel-history-item-info span,.fuel-history-item-info small { color: var(--text-muted); font-size: 12px; }
+.fuel-history-item-value { align-items: flex-end; text-align: right; }
+.fuel-history-item-value strong { color: var(--accent); }
+.delete-fuel-button { min-height: 34px; color: var(--danger); border: 1px solid #633c3d; border-radius: 7px; background: #312223; padding: 6px 10px; font-size: 12px; }
+.delete-fuel-button:hover { background: #482a2b; }
+@media (max-width: 1050px) { .fuel-history { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .fuel-history-form,.fuel-history-list { padding: 17px; } .fuel-history-summary-card { padding: 12px; } }
+.history-full-tank{display:flex;gap:9px;align-items:center;font-size:13px;cursor:pointer}
+.history-full-tank input[type="checkbox"]{width:18px;height:18px;min-height:18px;accent-color:var(--accent);flex-shrink:0}

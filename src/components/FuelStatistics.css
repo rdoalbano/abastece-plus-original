@@ -1,0 +1,20 @@
+.fuel-statistics { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 17px; }
+.fuel-statistics h2 { font-size: 19px; }
+.statistics-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.statistics-filter { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.statistics-grid,.statistics-fuel-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.statistics-card,.statistics-fuel-details > div { display: flex; flex-direction: column; gap: 7px; padding: 12px; min-width: 0; background: var(--input-background); border: 1px solid var(--border); border-radius: 9px; }
+.statistics-card span,.statistics-fuel-details span { color: var(--text-muted); font-size: 12px; }
+.statistics-card strong,.statistics-fuel-details strong { color: var(--accent); font-size: clamp(15px,2vw,21px); overflow-wrap: anywhere; }
+.statistics-fuel-section,.statistics-chart-section { display: flex; flex-direction: column; gap: 11px; }
+.statistics-fuel-section > p,.statistics-empty,.statistics-chart-description { color: var(--text-muted); font-size: 13px; }
+.statistics-fuel-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.statistics-chart { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 5px; min-width: 0; }
+.statistics-chart-column { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.statistics-chart-value { color: var(--text-muted); font-size: 9px; min-height: 32px; display: flex; align-items: end; text-align: center; overflow-wrap: anywhere; }
+.statistics-chart-track { width: min(40px,100%); height: 120px; background: var(--input-background); display: flex; align-items: flex-end; border-radius: 5px; overflow: hidden; }
+.statistics-chart-bar { background: var(--accent); width: 100%; border-radius: 5px 5px 0 0; }
+.statistics-chart-label { color: var(--text-muted); font-size: 10px; text-align: center; }
+@media (max-width: 760px) { .fuel-statistics { padding: 17px; } }
+
+@media (max-width: 480px) { .statistics-filters { grid-template-columns: 1fr; } }

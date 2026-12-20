@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright-core";
+import {existsSync} from "node:fs";
+import {resolve} from "node:path";
+import {createTestApp} from "./testDatabase.js";
+import {setAdmin} from "../server/admin.js";
+const {app,db}=await createTestApp({env:{},distPath:resolve("dist")});
+const server=app.listen(0,"127.0.0.1");
+await new Promise(r=>server.once("listening",r));
+const base="http://127.0.0.1:"+server.address().port;
+let browser;
+try{
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||(existsSync("/usr/bin/chromium")?"/usr/bin/chromium":undefined),headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+  const context=await browser.newContext({viewport:{width:1400,height:900}});
+  const page=await context.newPage();
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.route("https://fonts.googleapis.com/**",r=>r.fulfill({body:"",contentType:"text/css"}));
+  const password="senha longa de teste 2026";
+  async function register(username){
+    const response=await context.request.post(base+"/api/auth/register",{headers:{"X-Abastece-Request":"1"},data:{username,password}});
+    assert.equal(response.status(),201);
+  }
+  async function post(path,data){const response=await context.request.post(base+path,{headers:{"X-Abastece-Request":"1"},data});assert.equal(response.status(),201);}
+  await register("admin-test");
+  await setAdmin(db,"admin-test",true);
+  await register("motorista-teste");
+  await post("/api/reports",{category:"bug",title:"Mapa não carregou",description:"Ao iniciar uma viagem, o mapa ficou em branco."});
+  await post("/api/reports",{category:"suggestion",title:"Favoritar postos",description:"Adicionar opção para acompanhar postos favoritos."});
+  await post("/api/community/prices",{municipalityId:2306306,stationName:"Posto de teste",reference:"Centro",fuel:"gasolina",priceCents:620});
+  await page.goto(base+"/admin");
+  await page.getByRole("heading",{name:"Acesso restrito"}).waitFor();
+  await page.getByRole("button",{name:"Trocar de conta"}).click();
+  await page.getByLabel("Usuário",{exact:true}).fill("admin-test");
+  await page.getByLabel("Senha",{exact:true}).fill(password);
+  await page.getByRole("button",{name:"Acessar painel"}).click();
+  await page.getByRole("heading",{name:"Visão geral",exact:true}).waitFor();
+  await page.getByText("Reports recebidos",{exact:true}).waitFor();
+  await page.getByRole("button",{name:"Gerenciar reports →"}).waitFor();
+  if(process.env.ADMIN_SCREENSHOTS)await page.screenshot({path:process.env.ADMIN_SCREENSHOTS+"/overview.png",fullPage:true});
+  await page.getByRole("navigation",{name:"Menu administrativo"}).getByRole("button",{name:"Reports",exact:true}).click();
+  await page.getByText("Mapa não carregou",{exact:true}).waitFor();
+  await page.getByRole("row").filter({hasText:"Mapa não carregou"}).getByRole("button",{name:"Detalhes"}).click();
+  await page.getByLabel("Status",{exact:true}).last().selectOption("resolved");
+  await page.getByLabel("Prioridade",{exact:true}).last().selectOption("high");
+  await page.getByLabel("Anotação interna (somente administradores)").fill("Revisado no teste do navegador.");
+  await page.getByRole("button",{name:"Salvar alterações"}).click();
+  await page.getByText("Report atualizado.",{exact:true}).waitFor();
+  await page.getByRole("row").filter({hasText:"Mapa não carregou"}).getByText("Resolvido",{exact:true}).waitFor();
+  await page.getByLabel("Categoria",{exact:true}).selectOption("bug");
+  await page.getByRole("button",{name:"Filtrar",exact:true}).click();
+  await page.getByText("1 registro(s) · Página 1 de 1",{exact:true}).waitFor();
+  if(process.env.ADMIN_SCREENSHOTS)await page.screenshot({path:process.env.ADMIN_SCREENSHOTS+"/reports.png",fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+  if(process.env.ADMIN_SCREENSHOTS)await page.screenshot({path:process.env.ADMIN_SCREENSHOTS+"/mobile.png",fullPage:true});
+  await page.getByRole("button",{name:"Comunidade",exact:true}).click();
+  await page.getByText("Posto de teste",{exact:true}).waitFor();
+  page.once("dialog",dialog=>dialog.accept());
+  await page.getByRole("button",{name:"Remover",exact:true}).click();
+  await page.getByText("Publicação removida.",{exact:true}).waitFor();
+  await page.getByText("Nenhum registro encontrado para os filtros selecionados.").waitFor();
+  await page.getByRole("button",{name:"Sair da conta"}).click();
+  await page.getByRole("heading",{name:"Entrar no painel"}).waitFor();
+  assert.deepEqual(errors,[]);
+  console.log("Admin browser: acesso restrito, login, dashboard, filtros, revisão, mobile, moderação e logout OK.");
+}finally{await browser?.close();await new Promise(r=>server.close(r));await db.close();}

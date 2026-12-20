@@ -1,0 +1,19 @@
+.account-status-panel{display:grid;gap:13px;min-width:0}
+.account-status-heading,.account-status-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.account-status-line{background:#14171c;border:1px solid #343942;border-radius:10px;padding:12px;color:#a0a9b4;font-size:13px}
+.account-status-line>strong{color:#f0f2f5}
+.account-status-badge{display:inline-block;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.account-status-badge.active{background:#293b1b;color:#b5f542}
+.account-status-badge.warned{background:#49361d;color:#ffcd83}
+.account-status-badge.suspended{background:#49361d;color:#ffcd83}
+.account-status-badge.banned{background:#40262c;color:#ffaaaa}
+.account-status-reason,.account-status-event{display:grid;gap:6px;padding:12px;background:#171a1f;border:1px solid #343942;border-radius:10px}
+.account-status-reason p,.account-status-event p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0!important;color:#e2e5e9}
+.account-status-history{border-top:1px solid #343942;padding-top:10px}
+.account-status-history summary{cursor:pointer;font-size:14px;color:#b5f542;font-weight:650}
+.account-status-history>p,.account-status-small{font-size:13px;color:#a0a9b4;margin-top:8px}
+.account-status-events{display:grid;gap:9px;margin-top:12px}
+.account-status-event>div{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;font-size:13px}
+.account-status-event span,.account-status-event small{color:#a0a9b4;font-size:12px}
+.account-restricted{max-width:520px}
+.account-restricted-note{background:#40262c;border:1px solid #71434a;color:#ffaaaa;padding:15px;border-radius:12px;font-weight:750}

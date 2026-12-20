@@ -1,0 +1,6 @@
+.windows7-loader { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 40px; }
+.windows7-loader__dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: loading-pulse 1.2s ease-in-out infinite; }
+.windows7-loader__dot:nth-child(2) { animation-delay: .12s; }
+.windows7-loader__dot:nth-child(3) { animation-delay: .24s; }
+.windows7-loader__dot:nth-child(4) { animation-delay: .36s; }
+@keyframes loading-pulse { 0%,80%,100% { opacity:.35; transform: scale(.8); } 40% { opacity:1; transform: scale(1.15); } }

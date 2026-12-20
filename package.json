@@ -1,0 +1,52 @@
+{
+  "name": "abastece-app",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/server.js",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "start": "node server/server.js",
+    "test": "node --test --test-concurrency=2 tests/*.test.js",
+    "backup": "node scripts/backupDatabase.js",
+    "reports": "node scripts/listReports.js",
+    "migrate:sqlite": "node scripts/migrateSqlite.js",
+    "db:migrate": "node scripts/migrateDatabase.js",
+    "test:browser": "npm run build && node tests/browserSmoke.mjs",
+    "admin:grant": "node scripts/adminAccess.js grant",
+    "admin:revoke": "node scripts/adminAccess.js revoke",
+    "test:admin:browser": "npm run build && node tests/adminBrowserSmoke.mjs",
+    "test:recovery:browser": "npm run build && node tests/recoveryBrowserSmoke.mjs",
+    "test:moderation:browser": "npm run build && node tests/moderationBrowserSmoke.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-postgis": "^0.3.3",
+    "@electric-sql/pglite-socket": "^0.3.4",
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright-core";
+import {existsSync} from "node:fs";
+import {resolve} from "node:path";
+import {createTestApp} from "./testDatabase.js";
+const messages=[];
+const env={RECOVERY_CODE_SECRET:"a".repeat(64),RESEND_API_KEY:"test-only",RECOVERY_EMAIL_FROM:"Abastece+ <test@example.com>",TWILIO_ACCOUNT_SID:"AC"+"b".repeat(32),TWILIO_AUTH_TOKEN:"test-only",TWILIO_MESSAGING_SERVICE_SID:"MG"+"c".repeat(32)};
+const fetchImpl=async(url,init)=>{
+  if(url==="https://api.resend.com/emails"){
+    messages.push({code:JSON.parse(init.body).text.match(/\b\d{6}\b/)[0],channel:"email"});
+  }else if(url.includes("api.twilio.com/2010-04-01/Accounts/")){
+    messages.push({code:new URLSearchParams(init.body).get("Body").match(/\b\d{6}\b/)[0],channel:"sms"});
+  }else throw new Error("Unexpected external request");
+  return Response.json({id:"mock-delivery"},{status:201});
+};
+const {app,db}=await createTestApp({env,fetchImpl,distPath:resolve("dist")});
+const server=app.listen(0,"127.0.0.1");await new Promise(r=>server.once("listening",r));
+const base="http://127.0.0.1:"+server.address().port;
+let browser;
+try{
+  const executablePath=process.env.CHROMIUM_PATH||(existsSync("/usr/bin/chromium")?"/usr/bin/chromium":undefined);
+  browser=await chromium.launch({executablePath,headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+  const ctx=await browser.newContext({viewport:{width:1280,height:900}});
+  const page=await ctx.newPage();
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await page.route("https://fonts.googleapis.com/**",r=>r.fulfill({body:"",contentType:"text/css"}));
+  await page.route("https://combustivelapi.com.br/**",r=>r.fulfill({json:{precos:{gasolina:{ce:6.30},diesel:{ce:6.10}},data_coleta:"2026-12-19"}}));
+  const oldPass="senha muito longa inicial";
+  const newPass="senha alterada por codigo";
+  await page.goto(base);
+  await page.getByRole("button",{name:"Criar conta grátis",exact:true}).click();
+  await page.getByLabel("Nome de usuário",{exact:true}).fill("teste-recuperacao");
+  await page.getByLabel("Senha",{exact:true}).fill(oldPass);
+  await page.getByRole("button",{name:"Criar conta",exact:true}).click();
+  await page.getByRole("heading",{name:"Proteja sua conta",exact:true}).waitFor();
+  await page.locator(".recovery-method").filter({hasText:"E-mail"}).getByRole("button",{name:"Cadastrar",exact:true}).click();
+  await page.getByLabel("Endereço de e-mail",{exact:true}).fill("test@example.com");
+  await page.getByLabel("Senha atual",{exact:true}).fill(oldPass);
+  await page.getByRole("button",{name:"Enviar código",exact:true}).click();
+  await page.getByLabel("Código de 6 dígitos",{exact:true}).waitFor();
+  assert.equal(messages[0].channel,"email");
+  await page.getByLabel("Código de 6 dígitos",{exact:true}).fill(messages[0].code);
+  await page.getByRole("button",{name:"Confirmar contato",exact:true}).click();
+  await page.getByText("Contato confirmado! Agora ele pode ser usado para recuperar sua senha.",{exact:true}).waitFor();
+  if(process.env.RECOVERY_SCREENSHOTS)await page.screenshot({path:process.env.RECOVERY_SCREENSHOTS+"/onboarding.png",fullPage:true});
+  await page.getByRole("button",{name:"Continuar",exact:true}).first().click();
+  await page.locator(".app-navigation").waitFor();
+  await page.getByRole("button",{name:"Minha conta",exact:true}).click();
+  await page.getByRole("heading",{name:"Recuperação por e-mail",exact:true}).waitFor();
+  assert.equal(await page.locator(".recovery-method").filter({hasText:"Celular (SMS)"}).count(),0);
+  if(process.env.RECOVERY_SCREENSHOTS)await page.screenshot({path:process.env.RECOVERY_SCREENSHOTS+"/account.png",fullPage:true});
+  await page.getByRole("button",{name:"Sair da conta",exact:true}).click();
+  await page.getByRole("button",{name:"Esqueci minha senha",exact:true}).click();
+  await page.getByRole("button",{name:"E-mail",exact:true}).click();
+  await page.getByLabel("Endereço de e-mail",{exact:true}).fill("test@example.com");
+  // Avoid waiting an actual minute for the persisted anti-abuse cooldown in test.
+  await db.query("UPDATE recovery_limits SET expires_at=0");
+  await page.getByRole("button",{name:"Enviar código",exact:true}).click();
+  await page.getByRole("heading",{name:"Redefinir senha",exact:true}).waitFor();
+  for(let i=0;i<100&&!messages[1];i++)await new Promise(r=>setTimeout(r,20));
+  assert.equal(messages[1].channel,"email");
+  await page.setViewportSize({width:390,height:844});
+  await page.getByLabel("Código de 6 dígitos",{exact:true}).fill(messages[1].code);
+  await page.getByLabel("Nova senha",{exact:true}).fill(newPass);
+  await page.getByLabel("Confirmar nova senha",{exact:true}).fill(newPass);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(process.env.RECOVERY_SCREENSHOTS)await page.screenshot({path:process.env.RECOVERY_SCREENSHOTS+"/reset.png",fullPage:true});
+  await page.getByRole("button",{name:"Redefinir senha",exact:true}).click();
+  await page.getByText("Senha redefinida! Entre com sua nova senha.",{exact:true}).waitFor();
+  assert.equal(await page.getByLabel("Nome de usuário",{exact:true}).inputValue(),"teste-recuperacao");
+  await page.getByLabel("Senha",{exact:true}).fill(newPass);
+  await page.getByRole("button",{name:"Entrar",exact:true}).click();
+  await page.locator(".app-navigation").waitFor();
+  assert.deepEqual(errors,[]);
+  console.log("Recuperação E2E: cadastro, confirmação de e-mail, reset por e-mail, login com nova senha; desktop/mobile.");
+}finally{await browser?.close();await new Promise(r=>server.close(r));await db.close();}

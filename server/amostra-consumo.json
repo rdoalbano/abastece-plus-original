@@ -1,0 +1,48 @@
+{
+  "success": true,
+  "data": {
+    "data": {
+      "vehicle_id": "bea8fd80-ee97-4b51-b9e9-92f2dbd8180b",
+      "veiculo": {
+        "id": "bea8fd80-ee97-4b51-b9e9-92f2dbd8180b",
+        "ano": 2020,
+        "marca": "TOYOTA",
+        "motor": "3.5-24V",
+        "modelo": "Camry",
+        "versao": "XLE",
+        "categoria": "EXTRA GRANDE",
+        "tipo_propulsao": "Combustão",
+        "ar_condicionado": true,
+        "combustivel_tipo": "Gasolina",
+        "transmissao_tipo": "Automática",
+        "transmissao_marchas": 8,
+        "direcao_assistida_tipo": "Elétrica"
+      },
+      "consumo": {
+        "selo_conpet": null,
+        "autonomia_km": null,
+        "consumo_cidade_etanol": null,
+        "consumo_estrada_etanol": null,
+        "consumo_cidade_gasolina": 8.3,
+        "consumo_energetico_mj_km": 2.32,
+        "consumo_estrada_gasolina": 11.5,
+        "classificacao_absoluta_geral": "C",
+        "consumo_cidade_eletrico_kmle": null,
+        "consumo_estrada_eletrico_kmle": null,
+        "classificacao_relativa_categoria": "C"
+      },
+      "emissoes": {
+        "co_g_km": 0.051,
+        "nox_g_km": 0.018,
+        "nmhc_g_km": 0.008,
+        "co2_fossil_g_km": 143,
+        "co2e_fossil_g_km": null,
+        "reducao_relativa_limite": "A"
+      }
+    },
+    "meta": {
+      "generated_at": "2026-12-16T04:15:04.782Z",
+      "request_id": "5945c7be-4e17-4967-8bed-b4d0a57077e2"
+    }
+  }
+}

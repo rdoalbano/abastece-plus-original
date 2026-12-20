@@ -1,0 +1,53 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# API credentials
+.env
+.env.*
+!.env.example
+
+# Dados privados do banco de dados e backups
+/data/
+/backups/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# PostgreSQL dumps e dados temporários de teste
+*.dump
+*.sql.gz
+*.sqlite-journal
+
+# Arquivos privados adicionais
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+pgdata/
+postgres-data/

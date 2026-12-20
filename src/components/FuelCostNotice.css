@@ -1,0 +1,5 @@
+.fuel-cost-notice { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; margin:0; border:1px solid #755c39; border-left:3px solid var(--warning); border-radius:9px; background:#2a241a; color:var(--warning); min-width:0; }
+.fuel-cost-notice svg { flex-shrink:0; margin-top:1px; }
+.fuel-cost-notice strong { display:block; font-size:13px; line-height:1.4; color:var(--warning); font-weight:750; }
+.fuel-cost-notice p,.panel .fuel-cost-notice p { font-size:12px; line-height:1.55; margin:5px 0 0; color:#e9d2b5; }
+@media(max-width:390px) { .fuel-cost-notice { padding:10px; gap:8px; } }

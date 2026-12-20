@@ -1,0 +1,26 @@
+.recovery-flow,.recovery-settings{display:grid;gap:16px;min-width:0}
+.recovery-flow>p,.recovery-settings>p,.recovery-action p{color:var(--text-muted,#a0a9b4);font-size:14px;line-height:1.6}
+.recovery-channel-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recovery-channel{border-radius:10px;background:#1b1e24;border:1px solid #343942;color:#f0f2f5;padding:13px 8px;font-weight:700;min-height:50px}
+.recovery-channel.selected{border-color:#b5f542;background:#29351c;color:#b5f542}
+.recovery-channel small{display:block;font-size:10px;font-weight:500;margin-top:4px}
+.recovery-otp{font-variant-numeric:tabular-nums;letter-spacing:.25em;font-size:22px!important;text-align:center}
+.recovery-methods{display:grid;gap:10px}
+.recovery-method,.recovery-action{border:1px solid #343942;border-radius:12px;background:#171a1e;padding:14px;min-width:0}
+.recovery-method{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.recovery-method-info{min-width:0;flex:1}
+.recovery-method-info strong{font-size:14px;color:#f0f2f5}
+.recovery-method-info p{font-size:12px!important;color:#a0a9b4;overflow-wrap:anywhere;margin:4px 0!important}
+.recovery-verified{color:#b5f542;font-weight:650;font-size:11px}
+.recovery-method-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recovery-method-actions button{min-height:36px;font-size:12px;padding:7px 10px}
+.recovery-remove{color:#ffaaaa!important}
+.recovery-action{display:grid;gap:10px}
+.recovery-action h3{font-size:16px}
+.recovery-action>.auth-link{justify-self:start}
+.recovery-notice{background:#26351e;border:1px solid #40552a;border-radius:9px;color:#b5f542!important;padding:12px;font-size:13px}
+.recovery-backup{border-top:1px solid #343942;padding-top:12px}
+.recovery-backup summary{color:#b5f542;cursor:pointer;font-size:13px;font-weight:650}
+.recovery-backup .recovery-card{margin-top:16px}
+.recovery-backup .recovery-card h2{font-size:19px}
+@media(max-width:400px){.recovery-method{gap:8px}.recovery-method-actions{justify-content:flex-end}}

@@ -1,0 +1,14 @@
+.trip-history{display:grid;gap:16px}
+.trip-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.trip-history-heading p,.trip-history-card p{color:var(--text-muted);margin:6px 0}
+.trip-history-list{display:grid;gap:12px}
+.trip-history-card{background:var(--surface-raised);border:1px solid var(--border);border-radius:12px;padding:16px;display:grid;gap:9px;min-width:0;overflow-wrap:anywhere}
+.trip-history-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--text-muted);font-size:12px}
+.trip-history-card h3{font-size:16px;margin:0}
+.trip-history-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.trip-history-metrics>div{display:flex;flex-direction:column;gap:5px;padding:10px;background:var(--background);border-radius:8px}
+.trip-history-metrics span,.trip-history-card small{color:var(--text-muted);font-size:12px}
+.trip-history-metrics strong{font-size:15px}
+.trip-history-empty{display:grid;gap:8px;place-items:center;padding:28px;text-align:center;color:var(--text-muted)}
+.history-delete{justify-self:end;color:var(--danger)}
+@media(max-width:600px){.trip-history-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,232 @@
+
+.fuel-gauge-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 0;
+  flex-direction: column;
+}
+
+.fuel-gauge {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  padding: 8px;
+  background: conic-gradient(
+    from 225deg,
+    #ff2bd6 0deg,
+    #00f5ff var(--fuel-angle),
+    #292940 var(--fuel-angle) 270deg,
+    transparent 270deg
+  );
+  filter: drop-shadow(0 0 8px rgba(0, 245, 255, 0.35));
+  position: relative;
+  transition: --fuel-angle 0.5s ease;
+}
+
+.gauge-rim {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 10px;
+  background: linear-gradient(145deg, #292942, #090914, #24243b);
+  border: 2px solid #343451;
+  box-shadow:
+    inset 0 0 15px #000,
+    0 0 12px rgba(255, 43, 214, 0.15);
+  position: relative;
+}
+
+.gauge-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #17172d 0%, #090914 75%);
+  border: 1px solid rgba(0, 245, 255, 0.2);
+  box-shadow:
+    inset 0 0 25px rgba(0, 0, 0, 0.9),
+    0 0 15px rgba(0, 245, 255, 0.08);
+}
+
+.gauge-mark {
+  position: absolute;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.mark-e {
+  left: 17%;
+  bottom: 19%;
+  color: #ff2bd6;
+  font-size: 20px;
+}
+
+.mark-quarter {
+  left: 15%;
+  top: 36%;
+}
+
+.mark-half {
+  left: 46%;
+  top: 9%;
+}
+
+.mark-three-quarter {
+  right: 15%;
+  top: 36%;
+}
+
+.mark-f {
+  right: 17%;
+  bottom: 19%;
+  color: #00f5ff;
+  font-size: 20px;
+}
+
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.needle-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.gauge-needle {
+  position: absolute;
+  width: 3px;
+  height: 75px;
+  left: 50%;
+  top: calc(50% - 75px);
+  transform-origin: center bottom;
+  background: linear-gradient(to top, #ff2bd6, #00f5ff);
+  border-radius: 5px;
+  box-shadow:
+    0 0 8px #00f5ff,
+    0 0 15px rgba(0, 245, 255, 0.5);
+  transition: transform 0.5s ease;
+}
+
+.needle-hub {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff,
+    #00f5ff 35%,
+    #35355c 70%,
+    #090914
+  );
+  border: 1px solid #00f5ff;
+  box-shadow:
+    0 0 10px #00f5ff,
+    0 0 20px rgba(0, 245, 255, 0.3);
+  z-index: 5;
+}
+
+.gauge-center h2 {
+  position: absolute;
+  top: 84%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  color: #00f5ff;
+  margin: 0;
+  white-space: nowrap;
+  text-shadow:
+    0 0 8px rgba(0, 245, 255, 0.7),
+    0 0 15px rgba(0, 245, 255, 0.3);
+}
+
+.fuel-section-title {
+  color: #9999b5;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  margin: 5px 1 12px;
+  text-align: center;
+}
+
+@property --fuel-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.fuel-control {
+  width: 100%;
+  max-width: 280px;
+  margin-top: 0;
+}
+
+.fuel-control label {
+  display: block;
+  color: #9999b5;
+  font-size: 12px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.fuel-control input {
+  width: 100%;
+  appearance: none;
+  height: 5px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff2bd6, #9d4dff, #00f5ff);
+  outline: none;
+  cursor: pointer;
+}
+
+.fuel-control input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #00f5ff;
+  border: 3px solid #fff;
+  box-shadow: 0 0 12px #00f5ff;
+}
+
+.fuel-control input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #00f5ff;
+  border: 3px solid #fff;
+  box-shadow: 0 0 12px #00f5ff;
+}
+
+.fuel-control-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #777792;
+}
+
+.fuel-control-values strong {
+  color: #00f5ff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+}

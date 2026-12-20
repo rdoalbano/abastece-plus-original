@@ -1,0 +1,48 @@
+.community-page { display:flex; flex-direction:column; gap:18px; min-width:0; }
+.community-publish,.community-feed { display:flex; flex-direction:column; gap:16px; }
+.community-panel-header { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.community-location-heading { flex:1; min-width:0; }
+.community-add { flex-shrink:0; min-height:36px;padding:8px 12px;font-size:12px; }
+.community-heading-icon,.community-station-icon { display:grid; place-items:center; flex-shrink:0; background:#29331e; border:1px solid #40552d; color:var(--accent); border-radius:10px; }
+.community-heading-icon { width:44px;height:44px; }
+.community-panel-header h2,.community-feed-heading h2 { font-size:18px; }
+.community-panel-header p,.community-feed-heading p { line-height:1.4; }
+.community-location { display:grid;grid-template-columns:minmax(70px,.22fr) minmax(0,1fr);gap:12px; }
+.community-form { display:grid;grid-template-columns:minmax(0,1.4fr) minmax(130px,.6fr);gap:12px;align-items:end; }
+.community-reference-field label small { color:var(--text-muted);font-weight:500; }
+.community-submit { min-height:46px; width:100%; }
+.community-publish .community-privacy-note { font-size:11px;line-height:1.5;margin:0; }
+.community-feed-heading { display:flex;justify-content:space-between;align-items:center;gap:12px;min-width:0; }
+.community-feed-heading>div { min-width:0; }
+.community-feed-heading h2 { overflow-wrap:anywhere; }
+.community-refresh { flex-shrink:0;min-height:34px;padding:7px 10px;font-size:12px; }
+.community-feed-toolbar { display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap; }
+.community-sort { display:flex;align-items:center;gap:3px;background:var(--input-background);border:1px solid var(--border);border-radius:9px;padding:3px; }
+.community-sort button { background:transparent;color:var(--text-muted);border:1px solid transparent;border-radius:6px;padding:7px 9px;font:inherit;font-size:12px;font-weight:650;min-height:33px; }
+.community-sort button.selected { color:var(--accent);background:#29331e;border-color:#42552c; }
+.community-feed-fuel { color:var(--text-muted);font-size:12px;display:flex;align-items:center;gap:5px;white-space:nowrap; }
+.community-price-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch; }
+.community-price-card { min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:11px;background:var(--input-background); }
+.community-station-icon { width:34px;height:34px; }
+.community-report-info { display:flex;flex-direction:column;gap:4px;min-width:0; }
+.community-report-info h3 { font-size:14px;line-height:1.25;font-weight:700;overflow-wrap:anywhere; }
+.community-reference { color:var(--text-muted);font-size:11px;line-height:1.3;overflow-wrap:anywhere; }
+.community-report-meta { display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--text-muted);font-size:11px; }
+.community-old { color:var(--warning); }
+.community-mine { color:var(--accent); }
+.community-report-value { display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap; }
+.community-report-value strong { font-size:20px;letter-spacing:-.6px;line-height:1.2;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums; }
+.community-report-value>span { font-size:10px;color:var(--text-muted); }
+.community-remove { background:transparent;border:0;color:var(--text-muted);font-size:11px;padding:4px 0 0;text-decoration:underline;min-height:24px; }
+.community-remove:hover { color:var(--text); }
+.community-empty { min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--input-background);border:1px dashed var(--border);border-radius:11px;text-align:center;padding:16px;color:var(--text-muted);font-size:13px;line-height:1.45; }
+.community-empty svg { color:var(--accent); }
+.community-empty strong { color:var(--text); }
+.community-pagination { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.community-pagination small { color:var(--text-muted); }
+.community-feed .community-feed-note { font-size:11px;margin:0;line-height:1.5; }
+@media(max-width:1050px) { .community-price-grid { grid-template-columns:1fr; } }
+@media(max-width:760px) { .community-page { gap:13px; } .community-publish,.community-feed { gap:13px; } .community-location { grid-template-columns:76px minmax(0,1fr);gap:8px; } .community-form { grid-template-columns:minmax(0,1.3fr) minmax(95px,.7fr);gap:9px; } .community-reference-field,.community-submit { grid-column:1/-1; } .community-price-card { padding:10px;gap:8px; } .community-station-icon { width:30px;height:30px; } .community-report-value strong { font-size:19px; } .community-panel-header h2,.community-feed-heading h2 { font-size:17px; } }
+@media(max-width:340px) { .community-price-card { grid-template-columns:minmax(0,1fr) auto; } .community-station-icon { display:none; } .community-location { grid-template-columns:1fr; } }
+
+@media(max-width:760px) { .community-add { flex-basis:100%; } .community-panel-header .community-heading-icon {width:38px;height:38px;} }
