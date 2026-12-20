@@ -1,4 +1,4 @@
-# Abastece+ 2.0 — Automotive Premium
+# Abastece+ 1.0
 
 Aplicação full stack de controle de combustível, autonomia, abastecimentos, planejamento de viagens e preços comunitários. React 19 + Vite, Express 5, PostgreSQL e extensão PostGIS. Esta versão evolui o ZIP 1.3 fornecido, sem reconstruir a interface do zero.
 
